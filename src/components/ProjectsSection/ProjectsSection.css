@@ -1,0 +1,277 @@
+body {
+    cursor: url('src/assets/cur1054.cur'), auto;
+}
+
+/* Apply custom cursor to a specific element */
+button {
+    cursor: url('src/assets/cur1054.cur'), pointer;
+}
+
+.ProjectSection {
+    height: max-content;
+    color: black;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background-color: #dcdcc3;
+}
+
+.ProjectHead{
+    display: flex;
+    align-items: center;
+    font-size: 3em;
+    font-weight: 600;
+    margin-inline: 50px;
+    margin-top: 0px;
+}
+.ProjectHead img {
+    height: 1.5em;
+    width: auto;
+    margin-inline: .5em;
+
+
+}
+
+.ProjectContainer {
+    /* height: 90vh; */
+    display: block;
+}
+
+.ProjectList li {
+    display: flex;
+    flex-direction: column;
+    height: max-content;
+    overflow: visible;
+    scrollbar-color: BLACK;
+    padding: 0px;
+}
+
+.ProjectList .projects .projectNames {
+    list-style: none;
+    padding: 0px;
+    margin: 0px;
+    margin-left: 100px;
+}
+
+.Projects {
+    font-weight: 600;
+    font-family: 'Lucida Sans', 'Lucida Grande', Geneva, sans-serif;
+    margin: 5vw 1vh,;
+    font-size: larger;
+    height: max-content;
+    display: block; /* Make each list item a block */
+    justify-content: space-between;
+    padding: 6vw 1vw; /* Add some space between items */
+    border-right: 2px solid #000000; 
+     
+
+}
+
+.Projects h2 {
+    border: 2px solid #dcdcc3;
+    width: fit-content;
+    margin: .5em 3em;
+    padding: .5em 3em;
+}
+
+.Projects h2:hover {
+    transition: ease-out;
+    transition-duration: .5s;
+    background-color: black;
+    color: #dcdcc3;
+    border: 2px solid black;
+    border-radius: 50px;
+    
+    /* animation:extendright 1s ease-in-out forwards;
+    animation-iteration-count: 1; */
+
+}
+
+.projectText {
+    font-size: 16px ;
+    width: 70vw;
+    margin: .5em 3em;
+    padding: .5em 3em;
+}
+
+@media (max-width: 768px) { /* Mobile view */
+    .ProjectHead{
+        font-size: 25px;
+        margin-bottom: 5vw;
+    }
+
+    .Projects .ProjectNames{
+        font-size: 20px;
+        padding-inline: 5vw;
+        margin: 0px;
+        margin-bottom: 1vw;
+    }
+    .Projects{
+        padding: 0px;
+        margin-inline: 10vw;
+        border: none;
+        width: 100vw;
+        
+    }
+    .projectText{
+        font-size: 14px;
+        width: 80vw;
+        padding: 0px;
+        margin-inline: 0px;
+    }
+}
+
+
+/*
+@keyframes extendright {
+    100% {
+        width: 10em;  
+    }
+    
+    20% {
+        width: 4em;  
+    }
+    30% {
+        width: 4.5em;  
+    }
+    40% {
+        width: 5em;  
+    }
+    50% {
+        width: 5.5em; 
+    }
+    60% {
+        width: 6em;  
+    }
+    70% {
+        width: 6.5em;  
+    }
+    80% {
+        width: 7em;  
+    }
+    90% {
+        width: 7.5em;  
+    }
+    100% {
+        width: 8em;  
+    } 
+}*/
+
+.ProjectContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.VideoContainer {
+    width: 5vw;
+    height: auto;
+    display:none ;
+    /* Initially hidden */
+    padding: 1em;
+    position:fixed;
+    top: 10vw;
+    /* Distance from the top of the screen */
+    right: 40%;
+    /* Distance from the right of the screen */
+    z-index: 10;
+    /* Ensures the container stays on top of other content */
+    height: auto;
+    /* Auto height based on video content */
+}
+
+.VideoContainer video {
+    width: 40vw;
+    height: auto;
+    border-radius: 10px;
+    border: 5px solid #f4f4f4;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    display: block;
+}
+
+.VideoContainer.active {
+    display: block;
+}
+.hoverInfo{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    margin: 5vw;
+    width: 20vw;
+    align-items: center;
+    align-self: center;
+    animation: slideUpDown infinite 3s;
+}
+
+@media (max-width: 768px) {
+    .VideoContainer {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90vw; /* Make it take most of the screen width */
+        max-width: 400px; /* Set a max width */
+        background: rgba(0, 0, 0, 0.9);
+        padding: 1em;
+        border-radius: 10px;
+        display: none; /* Initially hidden */
+    }
+
+    .VideoContainer.active {
+        display: block;
+    }
+
+    .VideoContainer video {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        border: 5px solid #f4f4f4;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    }
+    .hoverInfo{
+        display: none;
+    }
+}
+
+
+@keyframes slideUpDown {
+    0% {
+        transform: translateY(0em);
+        color: black;
+        filter: blur(0%);
+        
+    }
+    50% {
+        transform: translateY(3em); 
+        filter: blur(0px);
+        color: black;
+    }
+    100% {
+        transform: translateY(0em);
+        color: black;
+        filter: blur(0%);
+        
+    }
+}
+/* Slide-in animations */
+@keyframes slideLeft {
+    0% {
+        transform: translateX(2em);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideRight {
+    0% {
+        transform: translateX(-10em);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
