@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from "react";
 import './ContactsSection.css';
 import instagram from "../../assets/instagram.jpeg";
-import linkedin from "../../assets/linkednin.jpeg";
+import linkedin from "../../assets/linkedin.jpeg"; // ✅ spelling correct
 import github from "../../assets/github.jpeg";
+
 function ContactsSection() {
     const containerRef = useRef(null);
 
@@ -11,9 +12,9 @@ function ContactsSection() {
             (entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add('in-view'); // Add animation class
+                        entry.target.classList.add('in-view');
                     } else {
-                        entry.target.classList.remove('in-view'); // Remove animation class to restart animation
+                        entry.target.classList.remove('in-view');
                     }
                 });
             },
@@ -53,15 +54,22 @@ function ContactsSection() {
                 <h2 className="social-head animated">Social-Links</h2>
                 <ul className="handles-list">
                     <li className="handles animated" id="instagram">
-                        <a href="https://www.instagram.com/ayushi_s025?igsh=NTc4MTIwNjQ2YQ=="><img src={instagram} alt="instagram" /></a>
+                        <a href="https://www.instagram.com/ayushi_s025?igsh=NTc4MTIwNjQ2YQ==">
+                            <img src={instagram} alt="instagram" />
+                        </a>
                         <a href="https://www.instagram.com/ayushi_s025?igsh=NTc4MTIwNjQ2YQ=="><p>Instagram</p></a>
                     </li>
                     <li className="handles animated" id="github">
-                        <a href="https://github.com/Ayushisingh2512"><img src={github} alt="github" /></a>
+                        <a href="https://github.com/Ayushisingh2512">
+                            <img src={github} alt="github" />
+                        </a>
                         <a href="https://github.com/Ayushisingh2512"><p>GitHub</p></a>
                     </li>
-                    <li className="handles animated" id="Linkedin">
-                        <a href="https://www.linkedin.com/in/ayushi-singh-9542022a5?/"><p>Linkedin</p></a>
+                    <li className="handles animated" id="linkedin">
+                        <a href="https://www.linkedin.com/in/ayushi-singh-9542022a5?/">
+                            <img src={linkedin} alt="linkedin" /> 
+                        </a>
+                        <a href="https://www.linkedin.com/in/ayushi-singh-9542022a5?/"><p>LinkedIn</p></a>
                     </li>
                 </ul>
             </div>
